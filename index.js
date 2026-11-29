@@ -40,6 +40,12 @@ app.get('/menu-items', async (req, res) => {
     res.send(result);
 })
 
+app.get('/menu-items/:id', async (req, res) => {
+    const id = req.params;
+    const query = await items.findOne({_id: new ObjectId(id)});
+    res.send(query);
+})
+
 app.listen(port, () => {
     console.log(`Pizza Point listening on port ${port} at ${date.toTimeString()}`)
 })
