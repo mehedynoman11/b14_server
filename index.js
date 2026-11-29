@@ -23,14 +23,24 @@ export const connectToMongoDB = async () => {
 }
 const connectToClient = await connectToMongoDB();
 const db = connectToClient.db("b14_client");
-const user = db.collection("users");
+const items = db.collection("item");
 
 app.get('/', (req, res) => {
-    res.send({ msg: `Pizza Hub is running at ${date.toTimeString()}` })
+    res.send({ msg: `Pizza Point is running at ${date.toTimeString()}` })
+})
+
+app.post('/menu-items', async (req, res) => {
+    const data = req.body;
+    const result = await items.insertOne(data);
+    res.send(result);
+})
+
+app.get('/menu-items', async (req, res) => {
+    const result = await items.find().toArray();
+    res.send(result);
 })
 
 app.listen(port, () => {
-    console.log(`Pizza Hub listening on port ${port} at ${date.toTimeString()}`)
+    console.log(`Pizza Point listening on port ${port} at ${date.toTimeString()}`)
 })
 
-export default app;
