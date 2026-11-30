@@ -24,6 +24,7 @@ export const connectToMongoDB = async () => {
 const connectToClient = await connectToMongoDB();
 const db = connectToClient.db("b14_client");
 const items = db.collection("item");
+const orders = db.collection("order");
 
 app.get('/', (req, res) => {
     res.send({ msg: `Pizza Point is running at ${date.toTimeString()}` })
@@ -44,6 +45,12 @@ app.get('/menu-items/:id', async (req, res) => {
     const id = req.params;
     const query = await items.findOne({_id: new ObjectId(id)});
     res.send(query);
+})
+
+app.post('/orders', async (req, res) => {
+    const data = req.body;
+    const result = await orders.insertOne(data);
+    res.send(result);
 })
 
 app.listen(port, () => {
