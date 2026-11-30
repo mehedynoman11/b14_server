@@ -57,3 +57,4 @@ app.listen(port, () => {
     console.log(`Pizza Point listening on port ${port} at ${date.toTimeString()}`)
 })
 
+export default app;
